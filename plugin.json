@@ -7,7 +7,6 @@
   "suggestedPrompts": [
     "Use /design-principles to review or draft PRINCIPLES.md for this project",
     "Use /project-goals to audit measurable targets and guardrails in GOALS.md",
-    "Use /empirical-research to evaluate a new feature or tool before building",
-    "Use /research-radar to sync feeds and generate a ranked briefing"
+    "Use /empirical-research to evaluate a new feature or tool before building"
   ]
 }
