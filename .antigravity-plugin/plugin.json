@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "elemental-research-skills",
   "displayName": "Elemental Research Skills",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Vault-aware Antigravity plugin implementing the 3 elemental decision skills (/design-principles, /project-goals, /empirical-research) plus /research-radar, backed by deterministic Python validators.",
   "suggestedPrompts": [
     "Use /design-principles to review or draft PRINCIPLES.md for this project",
