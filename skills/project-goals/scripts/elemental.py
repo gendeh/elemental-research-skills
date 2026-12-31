@@ -12,14 +12,13 @@ Enforces the mechanical invariants prose reminders drop under context pressure:
     kill criteria, concrete evidence, and hard block on ADOPT with [UNVERIFIED]
 """
 
-from __future__ import annotations
-
 import argparse
 import datetime as dt
 import re
 import sys
 import tempfile
 from pathlib import Path
+from typing import List, Optional, Set, Tuple
 
 VALID_VERDICTS = {"ADOPT", "ADAPT", "REJECT", "ASK"}
 STALE_DAYS = 180
@@ -33,12 +32,12 @@ PLATITUDE_TERMS = (
 )
 
 
-def _split_sections(text: str, id_prefix: str) -> list[tuple[str, str]]:
+def _split_sections(text: str, id_prefix: str) -> List[Tuple[str, str]]:
     pattern = re.compile(
         rf"^##+\s+({re.escape(id_prefix)}\d+)\b[^\n]*$", re.MULTILINE
     )
     matches = list(pattern.finditer(text))
-    sections: list[tuple[str, str]] = []
+    sections: List[Tuple[str, str]] = []
     for i, m in enumerate(matches):
         start = m.start()
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
@@ -46,7 +45,7 @@ def _split_sections(text: str, id_prefix: str) -> list[tuple[str, str]]:
     return sections
 
 
-def _extract_h2_section(text: str, heading_pattern: str) -> str | None:
+def _extract_h2_section(text: str, heading_pattern: str) -> Optional[str]:
     m = re.search(
         rf"^##+\s+{heading_pattern}\b[^\n]*\n(.*?)(?=^##\s+|\Z)",
         text,
@@ -55,9 +54,9 @@ def _extract_h2_section(text: str, heading_pattern: str) -> str | None:
     return m.group(1).strip() if m else None
 
 
-def check_principles(path: Path) -> tuple[list[str], list[str]]:
-    errors: list[str] = []
-    warnings: list[str] = []
+def check_principles(path: Path) -> Tuple[List[str], List[str]]:
+    errors: List[str] = []
+    warnings: List[str] = []
     if not path.exists():
         return [f"{path}: file not found"], warnings
     text = path.read_text(encoding="utf-8")
@@ -65,7 +64,7 @@ def check_principles(path: Path) -> tuple[list[str], list[str]]:
     if not sections:
         return [f"{path}: no numbered principles found (expected headings like '### P1: ...')"], warnings
 
-    seen: set[str] = set()
+    seen: Set[str] = set()
     for pid, body in sections:
         if pid in seen:
             errors.append(f"{path}: duplicate principle ID {pid}")
@@ -123,9 +122,9 @@ def check_principles(path: Path) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def check_goals(path: Path, today: dt.date | None = None) -> tuple[list[str], list[str]]:
-    errors: list[str] = []
-    warnings: list[str] = []
+def check_goals(path: Path, today: Optional[dt.date] = None) -> Tuple[List[str], List[str]]:
+    errors: List[str] = []
+    warnings: List[str] = []
     if not path.exists():
         return [f"{path}: file not found"], warnings
     text = path.read_text(encoding="utf-8")
@@ -140,7 +139,7 @@ def check_goals(path: Path, today: dt.date | None = None) -> tuple[list[str], li
         )
 
     now_date = today or dt.datetime.now(dt.timezone.utc).date()
-    seen: set[str] = set()
+    seen: Set[str] = set()
     for gid, body in sections:
         if gid in seen:
             errors.append(f"{path}: duplicate goal ID {gid}")
@@ -174,7 +173,7 @@ def check_goals(path: Path, today: dt.date | None = None) -> tuple[list[str], li
                     )
                 else:
                     try:
-                        bdate = dt.date.fromisoformat(date_m.group(1))
+                        bdate = dt.datetime.strptime(date_m.group(1), "%Y-%m-%d").date()
                         age = (now_date - bdate).days
                         if age > STALE_DAYS:
                             errors.append(
@@ -191,15 +190,15 @@ def check_goals(path: Path, today: dt.date | None = None) -> tuple[list[str], li
     return errors, warnings
 
 
-def check_research_file(path: Path) -> tuple[list[str], list[str]]:
-    errors: list[str] = []
-    warnings: list[str] = []
+def check_research_file(path: Path) -> Tuple[List[str], List[str]]:
+    errors: List[str] = []
+    warnings: List[str] = []
     if not path.exists():
         return [f"{path}: file not found"], warnings
     text = path.read_text(encoding="utf-8")
     top_lines = "\n".join(text.splitlines()[:18])
 
-    verdict: str | None = None
+    verdict: Optional[str] = None
     verdict_matches = re.findall(
         r"^\s*(?:\*\*|[-*]\s*\**)?Verdict\**\s*:\s*`?([A-Za-z|/\s]+?)`?\s*$",
         top_lines,
@@ -280,15 +279,15 @@ def check_research_file(path: Path) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def check_research(target: Path) -> tuple[list[str], list[str]]:
+def check_research(target: Path) -> Tuple[List[str], List[str]]:
     if target.is_file():
         return check_research_file(target)
     if target.is_dir():
         files = sorted(p for p in target.glob("*.md") if p.name.lower() != "readme.md")
         if not files:
             return [], [f"{target}: no research notes yet"]
-        all_err: list[str] = []
-        all_warn: list[str] = []
+        all_err: List[str] = []
+        all_warn: List[str] = []
         for f in files:
             e, w = check_research_file(f)
             all_err.extend(e)
@@ -297,9 +296,9 @@ def check_research(target: Path) -> tuple[list[str], list[str]]:
     return [f"{target}: path not found"], []
 
 
-def check_all(root: Path) -> tuple[list[str], list[str]]:
-    errors: list[str] = []
-    warnings: list[str] = []
+def check_all(root: Path) -> Tuple[List[str], List[str]]:
+    errors: List[str] = []
+    warnings: List[str] = []
     p_err, p_warn = check_principles(root / "PRINCIPLES.md")
     g_err, g_warn = check_goals(root / "GOALS.md")
     errors.extend(p_err + g_err)
@@ -315,7 +314,7 @@ def check_all(root: Path) -> tuple[list[str], list[str]]:
 
 def run_self_test() -> int:
     """Empirical defect-seeding test suite proving every rule actually fails red."""
-    failures: list[str] = []
+    failures: List[str] = []
     today = dt.date(2026, 12, 29)
     total_checks = 11
 
@@ -485,7 +484,7 @@ def run_self_test() -> int:
     return 0
 
 
-def _print_result(errors: list[str], warnings: list[str]) -> int:
+def _print_result(errors: List[str], warnings: List[str]) -> int:
     for w in warnings:
         print(f"WARN: {w}", file=sys.stderr)
     for e in errors:
@@ -499,10 +498,10 @@ def _print_result(errors: list[str], warnings: list[str]) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(prog="elemental", description="Structural checker for the 3 elemental skills")
-    sub = p.add_subparsers(dest="cmd", required=True)
+    sub = p.add_subparsers(dest="cmd")
 
     c = sub.add_parser("check", help="Validate PRINCIPLES.md, GOALS.md, or research notes")
-    c_sub = c.add_subparsers(dest="target_kind", required=True)
+    c_sub = c.add_subparsers(dest="target_kind")
 
     for kind in ("principles", "goals", "research", "all"):
         sp = c_sub.add_parser(kind)
@@ -511,8 +510,12 @@ def main() -> int:
     sub.add_parser("self-test", help="Run seeded-defect tests proving validator catches real failures")
 
     args = p.parse_args()
+    if not args.cmd:
+        p.error("command required (choose from 'check', 'self-test')")
     if args.cmd == "self-test":
         return run_self_test()
+    if not args.target_kind:
+        c.error("target kind required (choose from 'principles', 'goals', 'research', 'all')")
 
     if args.target_kind == "principles":
         return _print_result(*check_principles(args.path))
