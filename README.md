@@ -21,6 +21,10 @@ agy plugin install https://github.com/gendeh/elemental-research-skills
 
 Then run `/skills reload` inside `agy` (or open a new session). All 4 skills appear immediately in `/`.
 
+### Claude Code / Claude.ai
+
+The repository includes `.claude-plugin/plugin.json` alongside `.antigravity-plugin/plugin.json`, so Claude Code and Claude.ai can load it directly. In Claude.ai Projects, attach your `PRINCIPLES.md` and `GOALS.md` to project knowledge (resolved first at Priority 0).
+
 ### Remote Agents (Cloud)
 
 Attach this repository to any Antigravity Remote Project—`.agents/skills.json` automatically exposes all 4 skills under `skills/` with zero duplication.
@@ -28,6 +32,7 @@ Attach this repository to any Antigravity Remote Project—`.agents/skills.json`
 ## Vault & Research Workspace Path Resolution
 
 All 4 skills and `radar.py` resolve your workspace in strict order:
+0. Project knowledge or files attached in the current chat/project
 1. Active working repository root (if `PRINCIPLES.md`, `GOALS.md`, or `sources.yaml` exists there)
 2. `$RESEARCH_DIR` or `$VAULT_DIR` environment variable
 3. Optional user-local path list at `~/.config/elemental-research/vault-paths.txt` (one path per line—keeps machine-specific paths out of version control)

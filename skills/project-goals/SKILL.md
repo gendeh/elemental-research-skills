@@ -15,6 +15,7 @@ Project goals define **explicit non-goals, priority order, verification bars, an
 ## Checklist
 
 1. **Locate `GOALS.md`**: Resolve in strict order:
+   0. Project knowledge or files attached in this chat/project
    1. Active working repo root (`./GOALS.md`)
    2. `$RESEARCH_DIR/GOALS.md` or `$VAULT_DIR/GOALS.md`
    3. Any path listed in `~/.config/elemental-research/vault-paths.txt` (one path per line)
