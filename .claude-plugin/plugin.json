@@ -1,6 +1,5 @@
 {
   "name": "elemental-research-skills",
-  "version": "1.1.0",
   "description": "Vault-aware plugin implementing the 3 elemental decision skills (/design-principles, /project-goals, /empirical-research) plus /research-radar, backed by deterministic Python validators.",
   "homepage": "https://github.com/gendeh/elemental-research-skills",
   "repository": "https://github.com/gendeh/elemental-research-skills",

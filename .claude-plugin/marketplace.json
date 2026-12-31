@@ -1,0 +1,13 @@
+{
+  "name": "gendeh-skills",
+  "owner": {
+    "name": "gendeh"
+  },
+  "plugins": [
+    {
+      "name": "elemental-research-skills",
+      "source": "./",
+      "description": "Three elemental decision skills (/design-principles, /project-goals, /empirical-research) plus /research-radar."
+    }
+  ]
+}
