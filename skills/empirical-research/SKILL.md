@@ -9,7 +9,7 @@ Test every new ask against your standing skills, principles, and goals **empiric
 ## Deterministic Gate Pipeline (Execute Strictly in Order)
 
 1. **Gate 1 — Standing Skills & Duplicate Check (free)**: Scan installed skills (`.agents/skills/`, `~/.gemini/config/plugins/`, and active skill list) to flag overlap, conflicts, or already-solved workflows. Record `Skills checked: <names or none>`.
-2. **Gate 2 — Principle & Autonomy Check (free)**: Locate `PRINCIPLES.md` (project knowledge / attached chat files → active repo root → `$RESEARCH_DIR` / `$VAULT_DIR` → `~/.config/elemental-research/vault-paths.txt` → attached/local `research` or `vault` repo). Read `P1..Pn` and `## Autonomy Boundary`.
+2. **Gate 2 — Principle & Autonomy Check (free)**: Locate `PRINCIPLES.md` (project knowledge / attached chat files → active repo root `./PRINCIPLES.md` → `$RESEARCH_DIR` / `$VAULT_DIR` → local `~/research` → bundled plugin default `../../defaults/PRINCIPLES.md` relative to this `SKILL.md` / `${CLAUDE_PLUGIN_ROOT}/defaults/PRINCIPLES.md`). Read `P1..Pn` and `## Autonomy Boundary`.
    - If the ask violates a higher-ranked `P#`, it **cannot** be `ADOPT` as stated → short-circuit to `REJECT`, or to `ADAPT` *only* if a concrete reshaped option satisfies all `P#`.
    - If the ask requires an irreversible/constitutional change, note the `STOP & ASK` gate explicitly.
 3. **Gate 3 — Non-Goals & Goals Mapping (free)**: Read `GOALS.md` from the same root.

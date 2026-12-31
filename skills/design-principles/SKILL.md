@@ -19,8 +19,8 @@ When deciding, evaluate strictly top-to-bottom (higher layer always wins):
    0. Project knowledge or files attached in this chat/project
    1. Active working repo root (`./PRINCIPLES.md`)
    2. `$RESEARCH_DIR/PRINCIPLES.md` or `$VAULT_DIR/PRINCIPLES.md`
-   3. Any path listed in `~/.config/elemental-research/vault-paths.txt` (one path per line)
-   4. Attached/local research or vault repo (`/home/antigravity/*/research`, `~/research`, `/home/antigravity/*/vault`, `~/vault`, or `/home/antigravity/research`)
+   3. Attached/local research or vault repo (`~/research`, `/home/antigravity/*/research`, `/home/antigravity/research`, `~/vault`)
+   4. Bundled plugin default (`../../defaults/PRINCIPLES.md` relative to this `SKILL.md`, or `${CLAUDE_PLUGIN_ROOT}/defaults/PRINCIPLES.md`)
    - *Cold-start trigger only*: If `PRINCIPLES.md` is missing or empty, run one 5-question tradeoff interview with the human (priority order, non-negotiable invariants, unacceptable costs, reversible vs. irreversible stop-list, what can live in lint/CI) to draft it. Never trigger this interview when `PRINCIPLES.md` already exists.
 2. **Apply existing principles to decisions**:
    - Read `## Autonomy Boundary` first. If irreversible or constitutional → **STOP & ASK**.

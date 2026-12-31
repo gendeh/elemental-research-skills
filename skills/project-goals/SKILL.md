@@ -18,8 +18,8 @@ Project goals define **explicit non-goals, priority order, verification bars, an
    0. Project knowledge or files attached in this chat/project
    1. Active working repo root (`./GOALS.md`)
    2. `$RESEARCH_DIR/GOALS.md` or `$VAULT_DIR/GOALS.md`
-   3. Any path listed in `~/.config/elemental-research/vault-paths.txt` (one path per line)
-   4. Attached/local research or vault repo (`/home/antigravity/*/research`, `~/research`, `/home/antigravity/*/vault`, `~/vault`, or `/home/antigravity/research`)
+   3. Attached/local research or vault repo (`~/research`, `/home/antigravity/*/research`, `/home/antigravity/research`, `~/vault`)
+   4. Bundled plugin default (`../../defaults/GOALS.md` relative to this `SKILL.md`, or `${CLAUDE_PLUGIN_ROOT}/defaults/GOALS.md`)
    - *Cold-start trigger only*: If `GOALS.md` is missing or empty, ask the human for the north-star metric, 3 tempting non-goals, and key subsystem targets before drafting. Never trigger this when `GOALS.md` exists.
 2. **When drafting or updating goals (Constitutional — requires human sign-off)**:
    - Include a **`## Non-Goals`** section listing concrete tempting side quests to reject immediately (at least 1–3 items).
